@@ -1,0 +1,100 @@
+<div class="page fade-in">
+  <a routerLink="/prompts" class="back-link">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+    </svg>
+    Back to Library
+  </a>
+
+  <div class="form-card">
+    <div class="form-header">
+      <h1 class="form-title">New Prompt</h1>
+      <p class="form-sub">Add a new AI image generation prompt to your library.</p>
+    </div>
+
+    <form [formGroup]="promptForm" (ngSubmit)="onSubmit()" novalidate class="form-body">
+
+      <!-- Title -->
+      <div class="field" [class.field-error]="submitted && title.invalid">
+        <label class="label" for="title">Title</label>
+        <input
+          id="title"
+          type="text"
+          formControlName="title"
+          class="input"
+          placeholder="e.g. Cyberpunk City at Night"
+          autocomplete="off"
+        />
+        <div *ngIf="submitted && title.errors" class="field-errors">
+          <span *ngIf="title.errors?.['required']" class="error-text">Title is required.</span>
+          <span *ngIf="title.errors?.['minlength']" class="error-text">Title must be at least 3 characters.</span>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="field" [class.field-error]="submitted && content.invalid">
+        <label class="label" for="content">Prompt Content</label>
+        <textarea
+          id="content"
+          formControlName="content"
+          class="input textarea"
+          placeholder="Describe your image in detail…"
+          rows="6"
+        ></textarea>
+        <div class="field-hint">
+          <span class="char-count" [class.char-ok]="content.value?.length >= 20">
+            {{ content.value?.length || 0 }} chars
+          </span>
+        </div>
+        <div *ngIf="submitted && content.errors" class="field-errors">
+          <span *ngIf="content.errors?.['required']" class="error-text">Content is required.</span>
+          <span *ngIf="content.errors?.['minlength']" class="error-text">Content must be at least 20 characters.</span>
+        </div>
+      </div>
+
+      <!-- Complexity -->
+      <div class="field" [class.field-error]="submitted && complexity.invalid">
+        <label class="label" for="complexity">
+          Complexity
+          <span class="complexity-badge" [class]="'complexity-' + getComplexityClass()">
+            {{ getComplexityLabel() }} · {{ complexity.value }}/10
+          </span>
+        </label>
+        <div class="slider-wrap">
+          <span class="slider-min">1</span>
+          <input
+            id="complexity"
+            type="range"
+            formControlName="complexity"
+            min="1"
+            max="10"
+            step="1"
+            class="slider"
+          />
+          <span class="slider-max">10</span>
+        </div>
+        <div *ngIf="submitted && complexity.errors" class="field-errors">
+          <span class="error-text">Complexity must be between 1 and 10.</span>
+        </div>
+      </div>
+
+      <!-- Submit error -->
+      <div *ngIf="submitError" class="submit-error">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        {{ submitError }}
+      </div>
+
+      <div class="form-actions">
+        <a routerLink="/prompts" class="btn btn-ghost">Cancel</a>
+        <button type="submit" class="btn btn-primary" [disabled]="submitting">
+          <span *ngIf="!submitting">Save Prompt</span>
+          <span *ngIf="submitting" class="btn-loading">
+            <span class="mini-spinner"></span> Saving…
+          </span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

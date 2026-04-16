@@ -1,0 +1,57 @@
+<div class="page fade-in">
+  <a routerLink="/prompts" class="back-link">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+    </svg>
+    Back to Library
+  </a>
+
+  <div *ngIf="loading" class="state-box">
+    <div class="spinner"></div>
+    <span>Loading prompt…</span>
+  </div>
+
+  <div *ngIf="error" class="state-box state-error">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+    {{ error }}
+  </div>
+
+  <div *ngIf="prompt && !loading" class="detail-card">
+    <div class="detail-header">
+      <div class="detail-meta">
+        <span [class]="getBadgeClass(prompt.complexity)">
+          {{ getBadgeLabel(prompt.complexity) }} · {{ prompt.complexity }}/10
+        </span>
+        <span class="meta-id">ID #{{ prompt.id }}</span>
+      </div>
+      <h1 class="detail-title">{{ prompt.title }}</h1>
+      <p class="detail-date">Created {{ formatDate(prompt.created_at) }}</p>
+    </div>
+
+    <div class="view-counter">
+      <div class="view-pulse"></div>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+      <span class="view-number">{{ prompt.view_count }}</span>
+      <span class="view-label">views</span>
+    </div>
+
+    <div class="content-section">
+      <div class="content-label">
+        <span>Prompt Content</span>
+        <button class="copy-btn" (click)="copyContent()" title="Copy to clipboard">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          Copy
+        </button>
+      </div>
+      <div class="content-body">{{ prompt.content }}</div>
+    </div>
+  </div>
+</div>
